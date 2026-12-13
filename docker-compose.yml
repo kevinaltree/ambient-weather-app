@@ -1,0 +1,14 @@
+services:
+  ambient-weather:
+    build: .
+    image: ambient-weather-local:latest
+    container_name: ambient-weather
+    restart: unless-stopped
+    init: true                     # clean, fast stops
+    ports:
+      - "8080:8080"                # NAS port : container port. Change the left side if 8080 is taken.
+    environment:
+      TZ: America/Boise            # your timezone, for daily files and today's high/low
+      COMPRESS_AFTER_HOURS: "48"   # gzip each day's file once it's this many hours old; "off" to disable
+    volumes:
+      - ./data:/data               # readings history, kept in the project folder on the NAS

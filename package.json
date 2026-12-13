@@ -1,0 +1,12 @@
+{
+  "name": "ambient-weather-local",
+  "version": "1.0.0",
+  "description": "Receive Ambient Weather console uploads on your LAN and stream them live to a web dashboard",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "simulate": "node scripts/simulate.js"
+  }
+}
