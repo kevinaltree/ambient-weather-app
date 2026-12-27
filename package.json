@@ -4,6 +4,7 @@
   "description": "Receive Ambient Weather console uploads on your LAN and stream them live to a web dashboard",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "engines": { "node": ">=18" },
   "scripts": {
     "start": "node server.js",

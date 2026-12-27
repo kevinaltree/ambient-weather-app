@@ -139,3 +139,7 @@ the network your phone uses.
 **Updating:** copy the changed files over the old ones, then go to Project →
 `ambient-weather` → Action → **Build**. That rebuilds the image and restarts
 the container. `data/` is untouched.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
