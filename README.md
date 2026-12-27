@@ -11,6 +11,12 @@ Console ──HTTP upload every 16 s──▶ server.js (this computer) ──li
 The console still uploads to ambientweather.net as before; this is an extra
 upload sent to your own computer.
 
+<p align="center">
+  <img src="docs/screenshots/iphone-now-light.png" width="260" alt="Current conditions on iPhone: outside temperature, humidity, dew point, today's high and low, and a wind compass">
+  <img src="docs/screenshots/iphone-history-dark.png" width="260" alt="History charts in dark mode on iPhone: 24 hours of outside temperature, wind speed and gusts, and pressure">
+  <img src="docs/screenshots/iphone-air-quality-light.png" width="260" alt="Pressure and air quality charts on iPhone: PM2.5 outside and inside over 24 hours">
+</p>
+
 ## 1. Start the server
 
 Needs Node 18+ and nothing else (no `npm install`).
