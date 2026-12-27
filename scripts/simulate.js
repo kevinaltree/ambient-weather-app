@@ -26,6 +26,7 @@ async function send() {
     weeklyrainin: '0.80', monthlyrainin: '2.13', yearlyrainin: '31.40', totalrainin: '88.02',
     solarradiation: '12.4', uv: '0',
     temp1f: '55.1', humidity1: '60', battout: '1',
+    pm25: (9 + 5 * Math.sin(t / 25) + Math.random() * 2).toFixed(1), pm25_in: (4 + Math.random()).toFixed(1),
   });
   // The real console sends the query straight after the configured path.
   const res = await fetch(`${base}/data/?${p}`).catch((e) => ({ ok: false, statusText: e.message }));

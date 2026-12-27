@@ -13,6 +13,7 @@ const UNITS = {
   rainrate: { imp: [' in/hr', 2, (v) => v],          met: [' mm/hr', 1, (v) => v * 25.4] },
   press:    { imp: [' inHg', 2, (v) => v],           met: [' hPa', 1, (v) => v * 33.8639] },
   pct:      { imp: ['%', 0, (v) => v],               met: ['%', 0, (v) => v] },
+  pm:       { imp: [' µg/m³', 0, (v) => v],          met: [' µg/m³', 0, (v) => v] },
 };
 const unit = (u) => (u ? UNITS[u][metric ? 'met' : 'imp'] : ['', 1, (v) => v]);
 const conv = (u, v) => unit(u)[2](v);
@@ -135,10 +136,24 @@ const CHARTS = [
     { key: 'windgustmph', label: 'Gust', color: 'var(--series-2)', agg: 'max' },
   ] },
   { id: 'c-press', u: 'press', series: [{ key: 'baromrelin', label: 'Pressure', color: 'var(--series-1)' }] },
+  // Only shown when the station has a PM2.5 sensor (outdoor WH41/AQIN, indoor AQIN).
+  { id: 'c-aq', u: 'pm', optional: true, series: [
+    { key: 'pm25', label: 'Outside', color: 'var(--series-1)' },
+    { key: 'pm25_in', label: 'Inside', color: 'var(--series-2)' },
+  ] },
 ];
 
 function renderCharts() {
-  for (const c of CHARTS) lineChart($('#' + c.id), c);
+  for (const c of CHARTS) {
+    const fig = $('#' + c.id);
+    if (c.optional) {
+      // Drop series the station never reports, and the whole chart if none are.
+      const series = c.series.filter((s) => hist.some((r) => r[s.key] != null));
+      fig.hidden = series.length === 0;
+      if (fig.hidden) continue;
+      lineChart(fig, { ...c, series });
+    } else lineChart(fig, c);
+  }
 }
 
 function svgEl(tag, attrs, parent) {
@@ -204,7 +219,7 @@ function lineChart(fig, { u, series }) {
   }
 
   let lo = Math.min(...vals), hi = Math.max(...vals);
-  if (u === 'wind') lo = 0;
+  if (u === 'wind' || u === 'pm') lo = 0;
   if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
   const step = niceStep(hi - lo, 4);
   lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
